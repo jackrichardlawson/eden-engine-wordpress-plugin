@@ -2,7 +2,9 @@
 
 Custom Eden Engine page layouts, sustainable-protein program sections, evidence controls, partner intake, and native Journal templates for WordPress.
 
-Current version: 0.8.1
+Current version: 0.9.0
+
+The homepage research lab at `/?section=research-lab` runs a local carbon-origin analysis, buyer scenarios, a grid replay and a synthetic blind comparison. The native Journal mirrors the dated computational notes. The Independent data review inquiry collects a proposed collaboration only. It accepts no research files. External record comparison stays in Eden Control.
 
 This repository is intentionally plugin-only. It should contain only the WordPress plugin entry file, shortcode code, and static assets required for WordPress to install and activate the plugin directly from GitHub.
 

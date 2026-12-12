@@ -128,10 +128,10 @@ if ( ! function_exists( 'eden_engine_public_widget_content' ) ) {
     function eden_engine_public_widget_content( string $widget ): array {
         $content = array(
             'home'            => array(
-                'title'   => 'Carbon In. Food Infrastructure Out.',
-                'summary' => 'Eden Engine is developing a modular gas-fermentation platform that uses conditioned CO₂ and electricity-derived hydrogen to cultivate protein-rich microbial biomass. Software and experiment controls are built; qualified biological validation is next.',
-                'cta'     => 'View the Protein Program',
-                'url'     => home_url( '/protein/' ),
+                'title'   => 'Can we make food from CO₂?',
+                'summary' => 'Explore how Eden Engine studies protein from CO₂. Test a carbon-origin model, compare ingredient costs and see which evidence is still missing.',
+                'cta'     => 'View the evidence',
+                'url'     => home_url( '/evidence/' ),
             ),
             'protein'         => array(
                 'title'   => 'The Phase 1 Protein Program',
@@ -227,6 +227,15 @@ if ( ! function_exists( 'eden_engine_public_widget_sections' ) ) {
         $widget  = $aliases[ $widget ] ?? $widget;
         $sections = array(
             'home' => array(
+                array(
+                    'title' => 'What can one average hide?',
+                    'body'  => 'Using five published compositions, an assumed 99% source share across 18 amino acids still permits 57.36% in histidine. Separate 99% evidence for each of two groups would support at least 92.94% in every essential amino acid.',
+                    'items' => array(
+                        'These are modeled limits. No Eden production measurements are available.',
+                        'The next check needs one independent lot with withheld reference values.',
+                        'The interactive research lab requires JavaScript.',
+                    ),
+                ),
                 array(
                     'title' => 'Current stage',
                     'body'  => 'Software, pathway models, and experiment controls are built. Qualified biological validation is the next milestone.',
@@ -327,7 +336,7 @@ if ( ! function_exists( 'eden_engine_public_widget_sections' ) ) {
                 ),
                 array(
                     'title' => 'Active claim status',
-                    'body'  => 'Software and modeling capability are implemented. No Eden-specific bench performance, food-grade output, safety clearance, integrated pilot, or deployment qualification is currently published as measured and independently reviewed.',
+                    'body'  => 'The design target is a US conventional food ingredient. Food release remains on hold. Eden has no independently reviewed production or safety result.',
                     'items' => array(),
                 ),
                 array(
@@ -1135,6 +1144,7 @@ if ( ! function_exists( 'eden_engine_partner_inquiry_types' ) ) {
             'Strategic investment',
             'Media',
             'Technical brief request',
+            'Independent data review',
         );
     }
 }
@@ -1418,7 +1428,7 @@ if ( ! function_exists( 'eden_engine_public_route_metadata' ) ) {
         }
 
         $titles = array(
-            'home'            => 'Carbon-Fed Fermentation for Sustainable Protein',
+            'home'            => 'Can we make food from CO₂?',
             'protein'         => 'Phase 1 Sustainable Protein Program',
             'technology'      => 'One Platform, Two Carbon Interfaces',
             'evidence'        => 'Evidence Program and Active Claim Status',

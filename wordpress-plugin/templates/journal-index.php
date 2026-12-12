@@ -67,6 +67,31 @@ if ( function_exists( 'wp_body_open' ) ) {
         </div>
     </section>
 
+    <?php if ( ! is_paged() && ! $is_search ) : ?>
+    <section class="research-notes" aria-labelledby="research-notes-title">
+        <p class="research-notes__meta"><time datetime="2026-12-11">December 11, 2026</time> · Exploratory analysis · Awaiting independent review</p>
+        <h2 id="research-notes-title">Computational studies</h2>
+        <div class="research-notes__studies">
+            <article>
+                <h3>What can a 99% reading hide?</h3>
+                <p>We modeled five published amino acid profiles. Assuming at least 99% of carbon across 18 amino acids came from one source, the share in histidine could be as low as 57.36%.</p>
+                <p>The lower bound rises to 92.94% across all nine essential amino acids only with separate 99% evidence for each of two chosen groups. Neither scenario measures carbon origin.</p>
+                <a href="https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2026.10327">Read the source profiles in EFSA Appendix B</a>
+            </article>
+            <article>
+                <h3>When would a buyer pay less?</h3>
+                <p>We used retail pack counts and labels for Nutricost, NOW Sports and Isopure to size a hypothetical order. At the same assumed offer price, changing the comparison from whey isolate to concentrate can turn a saving into an extra cost.</p>
+                <p>The model tests ingredient prices per kilogram of protein. Actual orders, supplier costs and company savings remain unknown.</p>
+                <a href="https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2998/2026-12-04/1369887/ams_2998_00361.pdf#page=7">See USDA whey market commentary (PDF)</a>
+            </article>
+        </div>
+        <div class="research-notes__actions">
+            <a href="<?php echo esc_url( home_url( '/?section=research-lab' ) ); ?>">Explore both studies</a>
+            <a href="<?php echo esc_url( home_url( '/partner/?section=partner-form&inquiry=matched-records' ) ); ?>">Discuss a data review</a>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <section class="eden-journal-flow" aria-label="Journal signal path">
         <span>Question</span>
         <i aria-hidden="true"></i>
