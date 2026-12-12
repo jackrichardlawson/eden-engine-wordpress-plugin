@@ -18,14 +18,14 @@ if ( $is_search ) {
         __( 'Search Results for "%s"', 'eden-engine' ),
         get_search_query()
     );
-    $journal_intro = 'Native WordPress posts filtered through the Eden Engine journal.';
+    $journal_intro = 'Matching entries from the Eden Engine journal.';
 } elseif ( $is_archive ) {
     $journal_title = wp_strip_all_tags( get_the_archive_title() );
     $journal_intro = wp_strip_all_tags( get_the_archive_description() );
     $journal_intro = $journal_intro ?: 'A focused collection from the Eden Engine build log.';
 } else {
     $journal_title = 'Journal';
-    $journal_intro = 'Research notes, public constraints, and build updates from the path toward a controlled carbon conversion platform.';
+    $journal_intro = 'Follow the questions behind Eden Protein, the models we use and the measurements we still need.';
 }
 
 ?><!doctype html>
@@ -41,33 +41,21 @@ if ( function_exists( 'wp_body_open' ) ) {
     wp_body_open();
 }
 ?>
-<div class="eden-site eden-journal-shell">
-    <a class="sr-only" href="#eden-main-content">Skip to main content</a>
-    <div class="technical-backdrop" aria-hidden="true">
-        <img src="<?php echo esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/shared/backgrounds/dark-grid.jpg' ); ?>" alt="" />
-    </div>
+<div class="eden-site eden-editorial eden-journal-shell">
+    <a class="skip-link" href="#eden-main-content">Skip to main content</a>
     <?php echo eden_engine_nav_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-    <main id="eden-main-content">
+    <main id="eden-main-content" tabindex="-1">
 
     <section class="eden-journal-hero" aria-labelledby="eden-journal-title">
         <div class="eden-journal-hero__copy">
-            <p class="eden-journal-eyebrow">Research Journal / Build Log</p>
+            <p class="eden-journal-eyebrow">Eden Engine · Field notes</p>
             <h1 id="eden-journal-title"><?php echo esc_html( $journal_title ); ?></h1>
             <p><?php echo esc_html( $journal_intro ); ?></p>
         </div>
-        <div class="eden-journal-hero__readout" aria-label="Journal focus areas">
-            <span>Build Log</span>
-            <strong>CO₂ to ingredients, bounded validation, evidence before scale.</strong>
-            <ul>
-                <li>Research notes</li>
-                <li>Regulatory context</li>
-                <li>Artifact-backed only after the full public evidence contract</li>
-            </ul>
-        </div>
     </section>
 
-    <?php if ( ! is_paged() && ! $is_search ) : ?>
+    <?php if ( ! is_paged() && ! $is_search && ! $is_archive ) : ?>
     <section class="research-notes" aria-labelledby="research-notes-title">
         <p class="research-notes__meta"><time datetime="2026-12-11">December 11, 2026</time> · Exploratory analysis · Awaiting independent review</p>
         <h2 id="research-notes-title">Computational studies</h2>
@@ -92,21 +80,12 @@ if ( function_exists( 'wp_body_open' ) ) {
     </section>
     <?php endif; ?>
 
-    <section class="eden-journal-flow" aria-label="Journal signal path">
-        <span>Question</span>
-        <i aria-hidden="true"></i>
-        <span>Model</span>
-        <i aria-hidden="true"></i>
-        <span>Experiment</span>
-        <i aria-hidden="true"></i>
-        <span>Public note</span>
-    </section>
-
+    <details class="eden-native-guide">
+    <summary>How we label evidence in the journal</summary>
     <section class="eden-journal-publication-guide" aria-labelledby="eden-journal-contract-title">
         <div class="eden-journal-publication-guide__intro">
-            <p class="eden-journal-eyebrow">Fixed publication contract</p>
-            <h2 id="eden-journal-contract-title">Proof is a classification, not a tone of voice.</h2>
-            <p>An ordinary article remains a public note. The Artifact-backed label appears only when the complete evidence contract is present and the linked artifact receipt is published.</p>
+            <h2 id="eden-journal-contract-title">What does “Artifact-backed” mean?</h2>
+            <p>The label requires all seven fields and a published, linked record. Check the claim state to distinguish a model, a plan or a measurement.</p>
         </div>
         <dl class="eden-journal-publication-guide__grid">
             <?php
@@ -128,8 +107,9 @@ if ( function_exists( 'wp_body_open' ) ) {
                 </div>
             <?php endforeach; ?>
         </dl>
-        <p class="eden-journal-publication-guide__source-note"><strong>Reviewed source layer:</strong> each cited source records what it establishes, what Eden infers, what it does not establish, and whether it concerns pathway science, food precedent, Eden integration, or deployment.</p>
+        <p class="eden-journal-publication-guide__source-note">Each source record separates the original finding from Eden’s interpretation and explains the limits of the evidence.</p>
     </section>
+    </details>
 
     <section class="eden-journal-posts" aria-label="Journal posts">
         <?php if ( have_posts() ) : ?>
@@ -172,7 +152,6 @@ if ( function_exists( 'wp_body_open' ) ) {
             ?>
         <?php else : ?>
             <div class="eden-journal-empty">
-                <p class="eden-journal-eyebrow">No Signal Found</p>
                 <h2>No journal posts matched this request.</h2>
                 <p>Return to the journal index or try a different search term.</p>
                 <a class="eden-journal-button" href="<?php echo esc_url( home_url( '/journal/' ) ); ?>">Back to Journal</a>

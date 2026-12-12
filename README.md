@@ -2,7 +2,7 @@
 
 Custom Eden Engine page layouts, sustainable-protein program sections, evidence controls, partner intake, and native Journal templates for WordPress.
 
-Current version: 0.9.0
+Current version: 0.10.0
 
 The homepage research lab at `/?section=research-lab` runs a local carbon-origin analysis, buyer scenarios, a grid replay and a synthetic blind comparison. The native Journal mirrors the dated computational notes. The Independent data review inquiry collects a proposed collaboration only. It accepts no research files. External record comparison stays in Eden Control.
 
@@ -19,6 +19,7 @@ The plugin automatically renders custom layouts for:
 - `/roadmap/`
 - `/applications/`
 - `/company/`
+- `/investors/`
 - `/partner/`
 - `/technical-brief/`
 
@@ -53,6 +54,7 @@ Route shortcodes are also available. Each mounts one complete Eden route; use no
 [eden_applications]
 [eden_roadmap]
 [eden_company]
+[eden_investors]
 [eden_vision]
 [eden_partner]
 [eden_contact]
@@ -74,7 +76,11 @@ Branch: main
 
 After installation, activate **Eden Engine** from the WordPress Plugins screen. Keep Home as the Front Page and Journal as the Posts Page.
 
-The native Journal header uses the same public navigation as the React site: Protein, Technology, Evidence, Roadmap, Applications, Journal, and Company, with one **Partner on Validation** action. A small Journal-only script provides the accessible mobile disclosure without loading the full React bundle. The shared footer is rendered by the plugin for both index and single-post templates.
+After an upgrade, load the dashboard as a user with permission to publish pages. The plugin adds missing route pages, including `/investors/`, without modifying existing page records. Check that the investor brief and contact links open. If an existing unpublished page owns the path, WordPress preserves its status.
+
+The native Journal and the no-script fallback share an Eden header and footer. Science groups the protein program, technology, evidence, applications, roadmap and technical brief. Research lab, Journal, Company and Investors have direct links alongside Partner with us. The Journal uses a small mobile navigation script without loading React.
+
+The investor overview links to `/partner/?section=partner-form&inquiry=investment`. Only the Strategic investment track requires just the inquiry type, name, email and organization. The message is optional. All other tracks retain the full requirements.
 
 Partner submissions refresh their nonce from a no-cache WordPress AJAX endpoint before posting. The server also validates the inquiry track, required context, field lengths, honeypot, and a short per-connection rate limit. If JavaScript is unavailable, the fallback exposes the configured direct email and Technical Brief link.
 
@@ -140,6 +146,8 @@ eden-engine-wordpress-plugin/
     templates/
       journal-index.php
       journal-single.php
+      native.css
+      public-page.php
     assets/
       eden-engine.css
       eden-engine.js
@@ -151,6 +159,16 @@ eden-engine-wordpress-plugin/
 The root `eden-engine.php` file uses `plugin_dir_path( __FILE__ )` and `plugin_dir_url( __FILE__ )` so all plugin paths resolve from the WordPress plugin root.
 
 ## Changelog
+
+### Version 0.10.0
+
+- Added an investor overview, a downloadable brief, search and social metadata, and an investment-specific intake path.
+- Updated native navigation, journal reading layouts, and the no-script fallback.
+- Restricted missing page creation to users who can publish pages and allowed retries after failed insertions.
+
+### Version 0.9.0
+
+- Added the interactive research lab, offline study, computational journal notes and independent review inquiry.
 
 ### Version 0.8.1
 

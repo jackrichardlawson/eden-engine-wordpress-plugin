@@ -1,0 +1,162 @@
+/* WordPress renders these surfaces without the React site shell. */
+.eden-site:is(.eden-journal-shell, .eden-post-shell, .eden-server-fallback) {
+  --green: #c5ed99;
+  --blue: #afdacc;
+  --ink: #092720;
+  --ivory: #f6f6ee;
+  --edge: #38584d;
+  --muted: #c2d2ca;
+  --site-pad: max(clamp(20px, 5vw, 76px), (100vw - 1340px) / 2);
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.eden-site.eden-server-fallback .eden-server-fallback__email a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.eden-site:is(.eden-journal-shell, .eden-post-shell, .eden-server-fallback) main :is(h1, h2, h3, h4) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+
+.eden-site:is(.eden-journal-shell, .eden-post-shell, .eden-server-fallback) h1 {
+  max-width: 21ch;
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+}
+
+.eden-site.eden-journal-shell .eden-journal-hero {
+  grid-template-columns: 1fr;
+  padding: clamp(36px, 5vw, 72px) var(--site-pad);
+}
+
+.eden-site.eden-journal-shell .eden-journal-hero__copy > p:last-child {
+  max-width: 56ch;
+  font-size: 1.125rem;
+}
+
+.eden-site.eden-journal-shell .research-notes {
+  width: 100%;
+  padding-inline: var(--site-pad);
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+.eden-site.eden-journal-shell .research-notes :is(h2, h3, p, a) {
+  color: var(--ink);
+}
+
+.eden-site.eden-journal-shell .research-notes h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+}
+
+.eden-site.eden-journal-shell .research-notes article a,
+.eden-site.eden-post-shell .eden-post-content a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.eden-site.eden-journal-shell .research-notes a:focus-visible {
+  outline-color: var(--ink);
+}
+
+.eden-site.eden-journal-shell .research-notes__actions a {
+  border-radius: 30px;
+  border-color: var(--ink);
+  font-weight: 400;
+}
+
+.eden-site.eden-journal-shell .research-notes__actions a:is(:first-child, :hover) {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.eden-native-guide {
+  padding: 22px var(--site-pad) 0;
+}
+
+.eden-native-guide summary {
+  padding: 10px 0;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.eden-site .eden-native-guide .eden-journal-publication-guide {
+  margin-inline: 0;
+}
+
+.eden-site.eden-journal-shell .eden-journal-hero::after,
+.eden-site.eden-post-shell .eden-post-hero::after,
+.eden-native-guide .eden-journal-publication-guide::before {
+  display: none;
+}
+
+.eden-site:is(.eden-journal-shell, .eden-post-shell, .eden-server-fallback)
+:is(.eden-journal-card, .eden-post-readout, .eden-post-hero__media, .eden-post-navigation div,
+    .eden-journal-publication-guide, .eden-server-fallback__status, .eden-server-fallback__section) {
+  border: 1px solid var(--edge);
+  background: #0e3028;
+  box-shadow: none;
+}
+
+.eden-site.eden-journal-shell .eden-journal-card__media,
+.eden-site.eden-post-shell .eden-post-hero__media {
+  position: relative;
+}
+
+.eden-native-art-label {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  background: var(--ink);
+  color: var(--ivory);
+  font: 400 12px/1.4 Arial, sans-serif;
+}
+
+.eden-site:is(.eden-journal-shell, .eden-post-shell) :is(.eden-journal-card__link, .eden-post-back, .eden-journal-button) {
+  font: 400 15px/1.3 Arial, sans-serif;
+  text-transform: none;
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+}
+
+.eden-site:is(.eden-journal-shell, .eden-post-shell) :is(.eden-journal-card__meta, .eden-post-hero__meta, .eden-journal-eyebrow) {
+  color: var(--green);
+  font-weight: 400;
+}
+
+/* Leave navigation available without a JavaScript disclosure button. */
+@media (scripting: none) {
+  .eden-site.eden-editorial .ee-header {
+    position: relative;
+  }
+
+  .eden-site.eden-editorial .ee-top {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 12px;
+  }
+
+  .eden-site.eden-editorial .ee-toggle {
+    display: none;
+  }
+
+  .eden-site.eden-editorial .ee-nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    max-height: none;
+  }
+}

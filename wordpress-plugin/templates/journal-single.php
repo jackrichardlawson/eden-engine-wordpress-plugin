@@ -22,14 +22,11 @@ if ( function_exists( 'wp_body_open' ) ) {
     wp_body_open();
 }
 ?>
-<div class="eden-site eden-post-shell">
-    <a class="sr-only" href="#eden-main-content">Skip to main content</a>
-    <div class="technical-backdrop" aria-hidden="true">
-        <img src="<?php echo esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/shared/backgrounds/dark-grid.jpg' ); ?>" alt="" />
-    </div>
+<div class="eden-site eden-editorial eden-post-shell">
+    <a class="skip-link" href="#eden-main-content">Skip to main content</a>
     <?php echo eden_engine_nav_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-    <main id="eden-main-content">
+    <main id="eden-main-content" tabindex="-1">
 
     <?php
     while ( have_posts() ) :
@@ -68,12 +65,15 @@ if ( function_exists( 'wp_body_open' ) ) {
                         loading="eager"
                         fetchpriority="high"
                     />
+                    <?php if ( ! has_post_thumbnail( $post_id ) ) : ?>
+                        <figcaption class="eden-native-art-label">Concept illustration</figcaption>
+                    <?php endif; ?>
                 </figure>
             </header>
 
             <div class="eden-post-layout">
-                <aside class="eden-post-readout" aria-label="Article control readout">
-                    <p class="eden-journal-eyebrow">Control Readout</p>
+                <aside class="eden-post-readout" aria-label="About this entry">
+                    <p class="eden-journal-eyebrow">About this entry</p>
                     <dl>
                         <div>
                             <dt>Claim class</dt>
@@ -94,11 +94,11 @@ if ( function_exists( 'wp_body_open' ) ) {
                             </div>
                         <?php endif; ?>
                         <div>
-                            <dt>Signal</dt>
+                            <dt>Topic</dt>
                             <dd><?php echo esc_html( eden_engine_post_kicker( $post_id ) ); ?></dd>
                         </div>
                         <div>
-                            <dt>Runtime</dt>
+                            <dt>Reading time</dt>
                             <dd><?php echo esc_html( eden_engine_post_read_time( $post_id ) ); ?></dd>
                         </div>
                     </dl>

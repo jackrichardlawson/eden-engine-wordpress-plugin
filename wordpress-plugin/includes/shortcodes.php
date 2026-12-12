@@ -48,6 +48,7 @@ if ( ! function_exists( 'eden_engine_shortcode_names' ) ) {
             'eden_applications',
             'eden_roadmap',
             'eden_company',
+            'eden_investors',
             'eden_vision',
             'eden_partner',
             'eden_contact',
@@ -72,6 +73,17 @@ if ( ! function_exists( 'eden_engine_enqueue_assets' ) ) {
                 array(),
                 $style_version
             );
+
+            // Native Journal templates and the no-JavaScript fallback share this shell.
+            $native_style = 'templates/native.css';
+            if ( file_exists( EDEN_ENGINE_PLUGIN_PATH . $native_style ) ) {
+                wp_enqueue_style(
+                    'eden-engine-native',
+                    EDEN_ENGINE_PLUGIN_URL . $native_style,
+                    array( 'eden-engine' ),
+                    EDEN_ENGINE_VERSION . '-' . filemtime( EDEN_ENGINE_PLUGIN_PATH . $native_style )
+                );
+            }
         }
 
         if ( $include_script && file_exists( $script_path ) ) {
@@ -128,10 +140,10 @@ if ( ! function_exists( 'eden_engine_public_widget_content' ) ) {
     function eden_engine_public_widget_content( string $widget ): array {
         $content = array(
             'home'            => array(
-                'title'   => 'Can we make food from CO₂?',
-                'summary' => 'Explore how Eden Engine studies protein from CO₂. Test a carbon-origin model, compare ingredient costs and see which evidence is still missing.',
-                'cta'     => 'View the evidence',
-                'url'     => home_url( '/evidence/' ),
+                'title'   => 'Tracing carbon from CO₂ to protein.',
+                'summary' => 'Explore how Eden Engine studies protein from CO₂. Run a carbon-origin simulation, compare ingredient costs and see which evidence is still missing.',
+                'cta'     => 'Read the investor brief',
+                'url'     => home_url( '/investors/' ),
             ),
             'protein'         => array(
                 'title'   => 'The Phase 1 Protein Program',
@@ -176,10 +188,16 @@ if ( ! function_exists( 'eden_engine_public_widget_content' ) ) {
                 'url'     => home_url( '/journal/' ),
             ),
             'company'         => array(
-                'title'   => 'Building a Sustainable-Protein Program',
-                'summary' => 'Eden Engine Technologies coordinates the software, science, partners, capital, measurement, and review needed to turn the selected CO₂/H₂ microbial-protein pathway into dated evidence and a partner-ready decision.',
-                'cta'     => 'Partner on Validation',
+                'title'   => 'About Eden Engine',
+                'summary' => 'Meet founder Jack Lawson, explore Eden Control and see where independent reviewers and ingredient developers can contribute.',
+                'cta'     => 'Partner with us',
                 'url'     => home_url( '/partner/' ),
+            ),
+            'investors'       => array(
+                'title'   => 'Investor brief',
+                'summary' => 'Explore the case for microbial protein from CO₂, compare buyer costs and download Eden Engine’s investor brief and presentation.',
+                'cta'     => 'Talk to the founder',
+                'url'     => home_url( '/partner/?section=partner-form&inquiry=investment' ),
             ),
             'vision'          => array(
                 'title'   => 'A Better Planet Starts With Better Infrastructure',
@@ -200,8 +218,8 @@ if ( ! function_exists( 'eden_engine_public_widget_content' ) ) {
                 ),
             ),
             'partner'         => array(
-                'title'   => 'Partner on Validation',
-                'summary' => 'Connect with Eden Engine about laboratory access, assays, bioprocess and engineering work, ingredient or industrial collaboration, strategic funding, or academic and media inquiries.',
+                'title'   => 'Partner with us',
+                'summary' => 'Contact Eden Engine about independent review, research facilities, ingredient development, investment or a technical briefing.',
                 'cta'     => 'Read the Technical Brief',
                 'url'     => home_url( '/technical-brief/' ),
             ),
@@ -228,6 +246,12 @@ if ( ! function_exists( 'eden_engine_public_widget_sections' ) ) {
         $sections = array(
             'home' => array(
                 array(
+                    'id'    => 'protein-program',
+                    'title' => 'Eden Protein',
+                    'body'  => 'Eden Protein is the working name for a proposed microbial protein ingredient. The first research lot still needs independent characterization. Food use remains on hold.',
+                ),
+                array(
+                    'id'    => 'research-lab',
                     'title' => 'What can one average hide?',
                     'body'  => 'Using five published compositions, an assumed 99% source share across 18 amino acids still permits 57.36% in histidine. Separate 99% evidence for each of two groups would support at least 92.94% in every essential amino acid.',
                     'items' => array(
@@ -237,13 +261,14 @@ if ( ! function_exists( 'eden_engine_public_widget_sections' ) ) {
                     ),
                 ),
                 array(
-                    'title' => 'Current stage',
-                    'body'  => 'Software, pathway models, and experiment controls are built. Qualified biological validation is the next milestone.',
-                    'items' => array(
-                        'Built: software, models, experiment workflow, and evidence controls',
-                        'Designed: selected direct CO₂/H₂ pathway, measurements, and decision gates',
-                        'Next: qualified facility, safety approval, organism down-selection, controlled runs, and independent assays',
-                    ),
+                    'id'    => 'eden-control',
+                    'title' => 'Eden Control',
+                    'body'  => 'Our software connects a prediction to its assumptions and source records. A synthetic blind comparison shows how the software flags a conflicting result. Physical validation is pending.',
+                ),
+                array(
+                    'id'    => 'buyer-case',
+                    'title' => 'Would a buyer switch?',
+                    'body'  => 'In a model of a new sports nutrition blend, a saving against whey isolate becomes an extra cost if concentrate also qualifies. No buyer order, Eden manufacturing cost or commercial saving has been verified.',
                 ),
                 array(
                     'title' => 'One selected Phase 1 pathway',
@@ -391,6 +416,10 @@ if ( ! function_exists( 'eden_engine_public_widget_sections' ) ) {
             ),
             'company' => array(
                 array(
+                    'title' => 'Jack Lawson, founder',
+                    'body'  => 'Eden Engine grew from a question about resilience. Could communities make more of what they need using locally available carbon, water, nutrients and energy?',
+                ),
+                array(
                     'title' => 'What the company is building',
                     'body'  => 'Eden coordinates pathway science, software, experiment design, measurement, evidence review, product qualification, partnerships, and capital around one selected direct CO₂/H₂ protein program.',
                     'items' => array(
@@ -405,20 +434,36 @@ if ( ! function_exists( 'eden_engine_public_widget_sections' ) ) {
                     'items' => array(),
                 ),
             ),
+            'investors' => array(
+                array(
+                    'title' => 'What exists today',
+                    'body'  => 'Founder Jack Lawson is developing Eden Engine around two related efforts. Eden Control is working research software. Eden Protein is the working name for a proposed ingredient. Independent physical validation remains ahead.',
+                ),
+                array(
+                    'title' => 'What could change the decision?',
+                    'body'  => 'The first market hypothesis is a new blend for a sports nutrition company. A lower-cost qualifying alternative could eliminate the modeled savings.',
+                    'items' => array(
+                        'Compare a frozen prediction against nine withheld reference intervals from one independently documented historical lot.',
+                        'Ask a buyer for a specification and comparable supplier quotes. Revisit the market if a cheaper ingredient qualifies.',
+                        'Seek qualified partners to independently characterize a first research lot. Reassess the program if its evidence is incomplete or contradictory.',
+                    ),
+                ),
+                array(
+                    'title' => 'What remains unknown',
+                    'body'  => 'Eden has no verified ingredient production costs, customer savings or food clearance. A software test alone cannot establish the origin, quality or safety of physical material.',
+                ),
+            ),
             'partner' => array(
                 array(
+                    'id'    => 'partner-form',
                     'title' => 'Choose a focused inquiry',
-                    'body'  => 'Useful inquiries identify the capability offered, the evidence it could improve, and a realistic next step.',
-                    'items' => array(
-                        'Laboratory or assay partner',
-                        'Bioprocess engineering',
-                        'Ingredient or industrial partner',
-                        'Academic collaboration',
-                        'Non-dilutive funding',
-                        'Strategic investment',
-                        'Media',
-                        'Technical brief request',
-                    ),
+                    'body'  => 'Email us to start a conversation. For investment inquiries, include your name and organization. For technical work, describe your capability, the question it could address and a suggested next step.',
+                    'items' => eden_engine_partner_inquiry_types(),
+                ),
+                array(
+                    'id'    => 'privacy',
+                    'title' => 'Inquiry privacy',
+                    'body'  => 'The form sends your details to Eden Engine by email so we can reply. A short-lived rate limit helps prevent abuse. Please keep private records and confidential material out of this initial exchange.',
                 ),
             ),
             'technical-brief' => array(
@@ -457,8 +502,8 @@ if ( ! function_exists( 'eden_engine_fallback_html' ) ) {
         $title_id  = 'eden-fallback-title-' . sanitize_html_class( $widget ) . '-' . $fallback_instance;
 
         if ( $full_page ) {
-            $html  = '<div class="eden-site eden-server-fallback">';
-            $html .= '<a class="sr-only" href="#eden-main-content">Skip to main content</a>';
+            $html  = '<div class="eden-site eden-editorial eden-server-fallback">';
+            $html .= '<a class="skip-link" href="#eden-main-content">Skip to main content</a>';
             $html .= eden_engine_nav_html();
             $html .= '<main id="eden-main-content" tabindex="-1">';
             $html .= '<section class="eden-engine-crawlable-fallback" aria-labelledby="' . esc_attr( $title_id ) . '">';
@@ -467,22 +512,27 @@ if ( ! function_exists( 'eden_engine_fallback_html' ) ) {
         }
 
         $html .= '<div class="eden-server-fallback__intro">';
-        $html .= '<p class="eyebrow">Current program</p>';
+        $html .= '<p class="eyebrow">Eden Engine · Phase 1</p>';
         $html .= $full_page
             ? '<h1 id="' . esc_attr( $title_id ) . '">' . esc_html( $content['title'] ) . '</h1>'
             : '<h2 id="' . esc_attr( $title_id ) . '">' . esc_html( $content['title'] ) . '</h2>';
         $html .= '<p>' . esc_html( $content['summary'] ) . '</p>';
         $html .= '</div>';
         $html .= '<div class="eden-server-fallback__status" aria-label="Current program status">';
-        $html .= '<article><span>Current program</span><strong>Direct CO₂/H₂ protein</strong><p>The selected Phase 1 route is a gas-fed microbial-biomass program.</p></article>';
-        $html .= '<article><span>Current stage</span><strong>Designed and controlled</strong><p>Software, pathway models, experiment workflow, and evidence controls are built.</p></article>';
-        $html .= '<article><span>Next milestone</span><strong>Qualified biological validation</strong><p>Facility, gas safety, organism down-selection, controlled runs, and independent assays come next.</p></article>';
+        $html .= '<article><span>Program</span><strong>Protein from CO₂</strong><p>Our proposed ingredient is still in research.</p></article>';
+        $html .= '<article><span>Available today</span><strong>Eden Control</strong><p>Working research software with a synthetic demonstration.</p></article>';
+        $html .= '<article><span>Next milestone</span><strong>Independent data review</strong><p>Check the model against one historical lot. Physical validation is pending.</p></article>';
         $html .= '</div>';
+
+        if ( 'investors' === $widget ) {
+            $html .= '<p class="eden-server-fallback__email"><a href="' . esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/investors/eden-engine-brief.pdf' ) . '">Download the investor brief (PDF)</a> · ';
+            $html .= '<a href="' . esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/investors/eden-engine-deck.pdf' ) . '">Download the presentation (PDF)</a></p>';
+        }
 
         foreach ( $sections as $section_index => $section ) {
             $heading_id = 'eden-fallback-section-' . sanitize_html_class( $widget ) . '-' . $fallback_instance . '-' . absint( $section_index );
-            $html      .= '<section class="eden-server-fallback__section" aria-labelledby="' . esc_attr( $heading_id ) . '">';
-            $html      .= '<p class="eyebrow">Program readout ' . esc_html( str_pad( (string) ( $section_index + 1 ), 2, '0', STR_PAD_LEFT ) ) . '</p>';
+            $section_id = $full_page && ! empty( $section['id'] ) ? ' id="' . esc_attr( $section['id'] ) . '"' : '';
+            $html      .= '<section class="eden-server-fallback__section"' . $section_id . ' aria-labelledby="' . esc_attr( $heading_id ) . '">';
             $html      .= '<h2 id="' . esc_attr( $heading_id ) . '">' . esc_html( (string) $section['title'] ) . '</h2>';
             $html      .= '<p>' . esc_html( (string) $section['body'] ) . '</p>';
 
@@ -499,15 +549,15 @@ if ( ! function_exists( 'eden_engine_fallback_html' ) ) {
             $html .= '</section>';
         }
 
-        if ( 'partner' === $widget || 'contact' === $widget ) {
+        if ( in_array( $widget, array( 'partner', 'contact', 'investors' ), true ) ) {
             $fallback_email = eden_engine_partner_public_email();
 
             if ( is_email( $fallback_email ) ) {
-                $html .= '<p class="eden-server-fallback__email"><strong>Direct email:</strong> <a href="mailto:' . esc_attr( $fallback_email ) . '">' . esc_html( $fallback_email ) . '</a></p>';
+                $html .= '<p class="eden-server-fallback__email"><strong>Contact Eden</strong> <a href="mailto:' . esc_attr( $fallback_email ) . '">' . esc_html( $fallback_email ) . '</a></p>';
             }
         }
 
-        $html .= '<div class="eden-server-fallback__action"><a class="button button--primary" href="' . esc_url( $content['url'] ) . '">' . esc_html( $content['cta'] ) . '</a></div>';
+        $html .= '<div class="eden-server-fallback__action"><a class="ee-pill" href="' . esc_url( $content['url'] ) . '">' . esc_html( $content['cta'] ) . '</a></div>';
 
         if ( $full_page ) {
             $html .= '</section></main>';
@@ -595,6 +645,7 @@ if ( ! function_exists( 'eden_engine_is_public_app_page' ) ) {
                 'roadmap',
                 'applications',
                 'company',
+                'investors',
                 'partner',
                 'technical-brief',
             )
@@ -646,7 +697,7 @@ if ( ! function_exists( 'eden_engine_post_image_url' ) ) {
 
         $proof_images = array(
             'what-exp-bal-gas-must-measure-before-it-counts-as-eden-evidence' => 'pages/evidence/measurement-bench-v2.webp',
-            'why-synthetic-data-can-test-edens-pipeline-but-cannot-become-measured-eden-evidence' => 'pages/technology/sensing-control-room-20260513.png',
+            'why-synthetic-data-can-test-edens-pipeline-but-cannot-become-measured-eden-evidence' => 'brand/eden-carbon.webp',
             'how-edens-current-evidence-gated-decision-protocol-works' => 'pages/roadmap/evidence-gates-v2.webp',
         );
         $post_slug   = (string) get_post_field( 'post_name', $post_id );
@@ -655,14 +706,7 @@ if ( ! function_exists( 'eden_engine_post_image_url' ) ) {
             return EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/' . $proof_images[ $post_slug ];
         }
 
-        $fallbacks = array(
-            EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/pages/home/phase-1-co2-to-sugar-20260513.png',
-            EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/pages/home/pilot-system-hero.png',
-            EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/pages/home/platform-pathways-20260513.png',
-            EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/pages/home/roadmap-preview.jpg',
-        );
-
-        return $fallbacks[ absint( $post_id ) % count( $fallbacks ) ];
+        return EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/brand/eden-carbon.webp';
     }
 }
 
@@ -678,7 +722,7 @@ if ( ! function_exists( 'eden_engine_post_image_alt' ) ) {
             }
         }
 
-        return get_the_title( $post_id );
+        return '';
     }
 }
 
@@ -744,6 +788,9 @@ if ( ! function_exists( 'eden_engine_render_journal_card' ) ) {
                     alt="<?php echo esc_attr( eden_engine_post_image_alt( $post_id ) ); ?>"
                     <?php echo $is_featured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 />
+                <?php if ( ! has_post_thumbnail( $post_id ) ) : ?>
+                    <span class="eden-native-art-label">Concept illustration</span>
+                <?php endif; ?>
             </a>
             <div class="eden-journal-card__body">
                 <div class="eden-journal-card__meta" aria-label="Post metadata">
@@ -874,6 +921,12 @@ if ( ! function_exists( 'eden_engine_shortcode_company' ) ) {
     }
 }
 
+if ( ! function_exists( 'eden_engine_shortcode_investors' ) ) {
+    function eden_engine_shortcode_investors( array $atts ): string {
+        return eden_engine_render( $atts, 'investors' );
+    }
+}
+
 if ( ! function_exists( 'eden_engine_shortcode_vision' ) ) {
     function eden_engine_shortcode_vision( array $atts ): string {
         return eden_engine_render( $atts, 'vision' );
@@ -917,6 +970,7 @@ add_shortcode( 'eden_system', 'eden_engine_shortcode_system' );
 add_shortcode( 'eden_applications', 'eden_engine_shortcode_applications' );
 add_shortcode( 'eden_roadmap', 'eden_engine_shortcode_roadmap' );
 add_shortcode( 'eden_company', 'eden_engine_shortcode_company' );
+add_shortcode( 'eden_investors', 'eden_engine_shortcode_investors' );
 add_shortcode( 'eden_vision', 'eden_engine_shortcode_vision' );
 add_shortcode( 'eden_partner', 'eden_engine_shortcode_partner' );
 add_shortcode( 'eden_contact', 'eden_engine_shortcode_contact' );
@@ -961,6 +1015,10 @@ if ( ! function_exists( 'eden_engine_current_page_widget' ) ) {
             return 'company';
         }
 
+        if ( is_page( 'investors' ) ) {
+            return 'investors';
+        }
+
         if ( is_page( 'vision' ) ) {
             return 'vision';
         }
@@ -993,6 +1051,7 @@ if ( ! function_exists( 'eden_engine_auto_custom_pages' ) ) {
             has_shortcode( $content, 'eden_applications' ) ||
             has_shortcode( $content, 'eden_roadmap' ) ||
             has_shortcode( $content, 'eden_company' ) ||
+            has_shortcode( $content, 'eden_investors' ) ||
             has_shortcode( $content, 'eden_vision' ) ||
             has_shortcode( $content, 'eden_partner' ) ||
             has_shortcode( $content, 'eden_contact' ) ||
@@ -1199,16 +1258,20 @@ if ( ! function_exists( 'eden_engine_handle_partner_request' ) ) {
             $reason_for_contact = eden_engine_partner_request_textarea( 'message' );
         }
 
+        // Investors can ask for a conversation before sharing a technical scope.
+        $needs_scope = 'Strategic investment' !== $inquiry_type;
         if (
             '' === $name ||
             '' === $email ||
             ! is_email( $email ) ||
             '' === $organization ||
-            '' === $role ||
             '' === $inquiry_type ||
-            '' === $relevant_capability ||
-            '' === $reason_for_contact ||
-            '' === $desired_next_step
+            ( $needs_scope && (
+                '' === $role ||
+                '' === $relevant_capability ||
+                '' === $reason_for_contact ||
+                '' === $desired_next_step
+            ) )
         ) {
             wp_send_json_error(
                 array( 'message' => 'Please complete every required partner inquiry field with a valid email address.' ),
@@ -1278,10 +1341,10 @@ if ( ! function_exists( 'eden_engine_handle_partner_request' ) ) {
                 'Relevant capability: ' . ( $relevant_capability ?: 'Not provided' ),
                 '',
                 'Reason for contacting Eden Engine:',
-                $reason_for_contact,
+                $reason_for_contact ?: 'Not provided',
                 '',
                 'Desired next step:',
-                $desired_next_step,
+                $desired_next_step ?: 'Not provided',
                 '',
                 'Optional attachment or reference link: ' . ( $attachment_url ?: 'Not provided' ),
             )
@@ -1318,28 +1381,18 @@ add_filter( 'body_class', 'eden_engine_body_class' );
 
 if ( ! function_exists( 'eden_engine_ensure_public_pages' ) ) {
     function eden_engine_ensure_public_pages(): void {
-        if ( get_option( 'eden_engine_pages_created_version' ) === EDEN_ENGINE_VERSION ) {
+        if ( get_option( 'eden_engine_pages_created_version' ) === EDEN_ENGINE_VERSION || ! current_user_can( 'publish_pages' ) ) {
             return;
-        }
-
-        if ( ! get_page_by_path( 'roadmap' ) ) {
-            wp_insert_post(
-                array(
-                    'post_title'   => 'Roadmap',
-                    'post_name'    => 'roadmap',
-                    'post_content' => '[eden_roadmap]',
-                    'post_status'  => 'publish',
-                    'post_type'    => 'page',
-                )
-            );
         }
 
         $pages = array(
             'protein'         => array( 'Protein', '[eden_protein]' ),
             'technology'      => array( 'Technology', '[eden_technology]' ),
             'evidence'        => array( 'Evidence', '[eden_evidence]' ),
+            'roadmap'         => array( 'Roadmap', '[eden_roadmap]' ),
             'applications'    => array( 'Applications', '[eden_applications]' ),
             'company'         => array( 'Company', '[eden_company]' ),
+            'investors'       => array( 'Investors', '[eden_investors]' ),
             'partner'         => array( 'Partner', '[eden_partner]' ),
             'technical-brief' => array( 'Technical Brief', '[eden_technical_brief]' ),
         );
@@ -1349,7 +1402,7 @@ if ( ! function_exists( 'eden_engine_ensure_public_pages' ) ) {
                 continue;
             }
 
-            wp_insert_post(
+            $page_id = wp_insert_post(
                 array(
                     'post_title'   => $page[0],
                     'post_name'    => $slug,
@@ -1358,6 +1411,11 @@ if ( ! function_exists( 'eden_engine_ensure_public_pages' ) ) {
                     'post_type'    => 'page',
                 )
             );
+
+            // Retry on the next publisher visit if WordPress could not insert the page.
+            if ( ! $page_id || is_wp_error( $page_id ) ) {
+                return;
+            }
         }
 
         update_option( 'eden_engine_pages_created_version', EDEN_ENGINE_VERSION, false );
@@ -1387,6 +1445,7 @@ if ( ! function_exists( 'eden_engine_purge_cache_after_update' ) ) {
         do_action( 'litespeed_purge_url', home_url( '/applications/' ) );
         do_action( 'litespeed_purge_url', home_url( '/roadmap/' ) );
         do_action( 'litespeed_purge_url', home_url( '/company/' ) );
+        do_action( 'litespeed_purge_url', home_url( '/investors/' ) );
         do_action( 'litespeed_purge_url', home_url( '/vision/' ) );
         do_action( 'litespeed_purge_url', home_url( '/partner/' ) );
         do_action( 'litespeed_purge_url', home_url( '/technical-brief/' ) );
@@ -1428,14 +1487,15 @@ if ( ! function_exists( 'eden_engine_public_route_metadata' ) ) {
         }
 
         $titles = array(
-            'home'            => 'Can we make food from CO₂?',
+            'home'            => 'Tracing carbon from CO₂ to protein',
             'protein'         => 'Phase 1 Sustainable Protein Program',
             'technology'      => 'One Platform, Two Carbon Interfaces',
             'evidence'        => 'Evidence Program and Active Claim Status',
             'roadmap'         => 'Evidence-Gated Research Roadmap',
             'applications'    => 'Potential Applications and Evidence Boundaries',
-            'company'         => 'Company, Mission, and Information Boundary',
-            'partner'         => 'Partner on Validation',
+            'company'         => 'Jack Lawson, founder',
+            'investors'       => 'Investor overview',
+            'partner'         => 'Partner with us',
             'technical-brief' => 'Phase 1 Technical Brief',
         );
         $content = eden_engine_public_widget_content( $widget );
@@ -1453,9 +1513,10 @@ if ( ! function_exists( 'eden_engine_document_title' ) ) {
 
         if ( ! empty( $metadata['title'] ) ) {
             $parts['title'] = (string) $metadata['title'];
+            // Core uses a tagline on the front page and the site name elsewhere.
+            $parts['site'] = get_bloginfo( 'name' );
+            unset( $parts['tagline'] );
         }
-
-        $parts['tagline'] = eden_engine_public_tagline();
 
         return $parts;
     }
@@ -1495,13 +1556,14 @@ add_filter( 'rank_math/opengraph/twitter/twitter_description', 'eden_engine_filt
 if ( ! function_exists( 'eden_engine_public_page_social_image' ) ) {
     function eden_engine_public_page_social_image(): string {
         $images = array(
-            'home'            => 'pages/home/carbon-horizon-hero-v1.webp',
+            'home'            => 'brand/eden-carbon.webp',
             'protein'         => 'pages/technology/bench-platform-hero-v2.webp',
             'technology'      => 'pages/technology/bench-platform-hero-v2.webp',
             'evidence'        => 'pages/evidence/measurement-bench-v2.webp',
             'roadmap'         => 'pages/roadmap/evidence-gates-v2.webp',
             'applications'    => 'pages/applications/hero-global-mission-map.jpg',
-            'company'         => 'pages/company/hero-founder-reactor.jpg',
+            'company'         => 'brand/eden-carbon.webp',
+            'investors'       => 'brand/eden-carbon.webp',
             'partner'         => 'pages/partner/technical-review-v2.webp',
             'technical-brief' => 'pages/technical-brief/dossier-v2.webp',
         );
@@ -1582,37 +1644,43 @@ if ( ! function_exists( 'eden_engine_public_page_head_metadata' ) ) {
 
 add_action( 'wp_head', 'eden_engine_public_page_head_metadata', 5 );
 
-if ( ! function_exists( 'eden_engine_nav_html' ) ) {
-    function eden_engine_nav_html(): string {
-        $items = array(
-            array( 'protein', 'Protein', home_url( '/protein/' ) ),
-            array( 'technology', 'Technology', home_url( '/technology/' ) ),
-            array( 'evidence', 'Evidence', home_url( '/evidence/' ) ),
-            array( 'roadmap', 'Roadmap', home_url( '/roadmap/' ) ),
-            array( 'applications', 'Applications', home_url( '/applications/' ) ),
-            array( 'journal', 'Journal', home_url( '/journal/' ) ),
-            array( 'company', 'Company', home_url( '/company/' ) ),
-        );
+if ( ! function_exists( 'eden_engine_brand_html' ) ) {
+    function eden_engine_brand_html(): string {
+        return '<a class="ee-wordmark" href="' . esc_url( home_url( '/' ) ) . '" aria-label="Eden Engine home">' .
+            '<img src="' . esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/brand/eden-mark.svg' ) . '" width="36" height="36" alt="" />Eden Engine</a>';
+    }
+}
 
-        $html  = '<div class="eden-wp-nav-wrap"><header class="site-header site-header--interactive eden-wp-nav" aria-label="Eden Engine site header" data-eden-wp-nav>';
-        $html .= '<a class="site-brand" href="' . esc_url( home_url( '/' ) ) . '" aria-label="Eden Engine home">';
-        $html .= '<span class="site-brand__mark site-brand__mark--image" aria-hidden="true"><img src="' . esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/brand/legacy-tree-logo.png' ) . '" alt="" /></span>';
-        $html .= '<span><strong>Eden Engine</strong><small>Carbon In. Food Infrastructure Out.</small></span></a>';
-        $html .= '<button class="site-nav-toggle" type="button" aria-controls="eden-wp-primary-menu" aria-expanded="false" aria-label="Open primary navigation" data-eden-wp-nav-toggle>';
-        $html .= '<span data-eden-wp-nav-label>Menu</span><span class="site-nav-toggle__glyph" aria-hidden="true"><i></i><i></i></span></button>';
-        $html .= '<div class="site-header__panel" id="eden-wp-primary-menu" data-eden-wp-nav-panel>';
-        $html .= '<nav class="site-nav eden-wp-site-nav" aria-label="Primary navigation">';
+if ( ! function_exists( 'eden_engine_route_links_html' ) ) {
+    function eden_engine_route_links_html( string $group ): string {
+        $routes = 'science' === $group
+            ? array( 'protein' => 'Protein', 'technology' => 'Technology', 'evidence' => 'Evidence', 'roadmap' => 'Roadmap', 'applications' => 'Applications' )
+            : array( 'journal' => 'Journal', 'company' => 'Company', 'investors' => 'Investors' );
+        $html   = '';
 
-        foreach ( $items as $item ) {
-            $is_current = ( 'journal' === $item[0] && eden_engine_should_style_blog() ) || is_page( $item[0] );
+        foreach ( $routes as $slug => $label ) {
+            $is_current = ( 'journal' === $slug && eden_engine_should_style_blog() ) || is_page( $slug );
             $current    = $is_current ? ' aria-current="page"' : '';
-            $html      .= '<a class="site-nav__link" href="' . esc_url( $item[2] ) . '"' . $current . '>' . esc_html( $item[1] ) . '</a>';
+            $html      .= '<a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '"' . $current . '>' . esc_html( $label ) . '</a>';
         }
 
-        $html .= '</nav><div class="site-header__actions">';
-        $html .= '<a class="button button--primary" href="' . esc_url( home_url( '/partner/' ) ) . '">Partner on Validation</a>';
-        $html .= '</div></div>';
-        $html .= '</header></div>';
+        return $html;
+    }
+}
+
+if ( ! function_exists( 'eden_engine_nav_html' ) ) {
+    function eden_engine_nav_html(): string {
+        $html  = '<header class="ee-header" aria-label="Eden Engine site header" data-eden-wp-nav><div class="ee-frame ee-top">';
+        $html .= eden_engine_brand_html();
+        $html .= '<button class="ee-toggle" type="button" aria-controls="eden-wp-primary-menu" aria-expanded="false" aria-label="Open primary navigation" data-eden-wp-nav-toggle>';
+        $html .= '<span data-eden-wp-nav-label>Menu ☰</span></button>';
+        $html .= '<nav class="ee-nav" id="eden-wp-primary-menu" aria-label="Primary navigation" data-eden-wp-nav-panel>';
+        $html .= '<details><summary>Science</summary><div>' . eden_engine_route_links_html( 'science' );
+        $html .= '<a href="' . esc_url( home_url( '/technical-brief/' ) ) . '">Technical brief</a></div></details>';
+        $html .= '<a href="' . esc_url( home_url( '/?section=research-lab' ) ) . '">Research lab</a>';
+        $html .= eden_engine_route_links_html( 'primary' );
+        $html .= '<a class="ee-pill" href="' . esc_url( home_url( '/partner/' ) ) . '">Partner with us <span aria-hidden="true">↗</span></a>';
+        $html .= '</nav></div></header>';
 
         return $html;
     }
@@ -1620,26 +1688,21 @@ if ( ! function_exists( 'eden_engine_nav_html' ) ) {
 
 if ( ! function_exists( 'eden_engine_footer_html' ) ) {
     function eden_engine_footer_html(): string {
-        $logo_url = EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/brand/legacy-tree-logo.png';
-
-        $html  = '<footer class="site-footer eden-wp-footer">';
-        $html .= '<div class="site-footer__brand">';
-        $html .= '<a class="site-brand" href="' . esc_url( home_url( '/' ) ) . '" aria-label="Eden Engine home">';
-        $html .= '<span class="site-brand__mark site-brand__mark--image" aria-hidden="true"><img src="' . esc_url( $logo_url ) . '" alt="" /></span>';
-        $html .= '<span><strong>Eden Engine</strong><small>Carbon In. Food Infrastructure Out.</small></span></a>';
-        $html .= '<p>Eden Engine is developing a modular carbon-fed fermentation platform, beginning with a selected direct CO₂/H₂ pathway to protein-rich microbial biomass. Acetate remains a later platform-expansion interface.</p>';
-        $html .= '</div>';
-        $html .= '<div class="site-footer__links" aria-label="Footer navigation">';
-        $html .= '<div><h2>Protein</h2><a href="' . esc_url( home_url( '/protein/' ) ) . '">Protein Program</a></div>';
-        $html .= '<div><h2>Technology</h2><a href="' . esc_url( home_url( '/technology/' ) ) . '">Technology</a></div>';
-        $html .= '<div><h2>Evidence</h2><a href="' . esc_url( home_url( '/evidence/' ) ) . '">Evidence Program</a></div>';
-        $html .= '<div><h2>Roadmap</h2><a href="' . esc_url( home_url( '/roadmap/' ) ) . '">Roadmap</a></div>';
-        $html .= '<div><h2>Applications</h2><a href="' . esc_url( home_url( '/applications/' ) ) . '">Applications</a></div>';
-        $html .= '<div><h2>Journal</h2><a href="' . esc_url( home_url( '/journal/' ) ) . '">Journal</a></div>';
-        $html .= '<div><h2>Company</h2><a href="' . esc_url( home_url( '/company/' ) ) . '">Company</a><a href="' . esc_url( home_url( '/partner/' ) ) . '">Partner on Validation</a><a href="' . esc_url( home_url( '/technical-brief/' ) ) . '">Technical Brief</a></div>';
-        $html .= '</div>';
-        $html .= '<p class="site-footer__disclaimer">Current stage: software, pathway models, and experiment controls built; qualified biological validation next. No Eden-specific food-grade output or commercial production claim is being made.</p>';
-        $html .= '</footer>';
+        $privacy = get_privacy_policy_url();
+        $html    = '<footer class="ee-footer"><div class="ee-frame"><div class="ee-base" aria-label="Footer navigation">';
+        $html   .= '<div>' . eden_engine_brand_html() . '<p>' . esc_html( eden_engine_public_tagline() ) . '</p>';
+        $html   .= '<p>Research stage. Independent validation and food safety review are pending.</p></div>';
+        $html   .= '<div><h2>Science</h2>' . eden_engine_route_links_html( 'science' ) . '</div>';
+        $html   .= '<div><h2>Explore</h2>' . eden_engine_route_links_html( 'primary' );
+        $html   .= '<a href="' . esc_url( home_url( '/?section=research-lab' ) ) . '">Interactive research</a>';
+        $html   .= '<a href="' . esc_url( home_url( '/technical-brief/' ) ) . '">Technical brief</a></div>';
+        $html   .= '<div><h2>Contact</h2><a href="' . esc_url( home_url( '/partner/' ) ) . '">Partner with us</a>';
+        $html   .= '<a href="' . esc_url( home_url( '/partner/?section=partner-form&inquiry=investment' ) ) . '">Investor inquiries</a>';
+        $html   .= '<a href="' . esc_url( home_url( '/partner/?section=privacy' ) ) . '">Inquiry privacy</a>';
+        if ( $privacy ) {
+            $html .= '<a href="' . esc_url( $privacy ) . '">Privacy policy</a>';
+        }
+        $html .= '</div></div><div class="ee-signature">© Eden Engine <span>Evidence before scale</span></div></div></footer>';
 
         return $html;
     }
