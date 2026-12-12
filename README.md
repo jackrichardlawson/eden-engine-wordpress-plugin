@@ -2,7 +2,7 @@
 
 Custom Eden Engine page layouts, sustainable-protein program sections, evidence controls, partner intake, and native Journal templates for WordPress.
 
-Current version: 0.10.2
+Current version: 0.11.0
 
 The homepage research lab at `/?section=research-lab` runs a local carbon-origin analysis, buyer scenarios, a grid replay and a synthetic blind comparison. The native Journal mirrors the dated computational notes. The Independent data review inquiry collects a proposed collaboration only. It accepts no research files. External record comparison stays in Eden Control.
 
@@ -159,6 +159,11 @@ eden-engine-wordpress-plugin/
 The root `eden-engine.php` file uses `plugin_dir_path( __FILE__ )` and `plugin_dir_url( __FILE__ )` so all plugin paths resolve from the WordPress plugin root.
 
 ## Changelog
+
+### Version 0.11.0
+
+- Restore the original Eden Engine tree and DNA logo on the website, native Journal and no-script pages. Use the same logo for browser icons and publisher metadata while retaining each page’s social preview.
+- Load local typefaces across Eden templates and use the new protein illustration for the homepage social preview.
 
 ### Version 0.10.2
 

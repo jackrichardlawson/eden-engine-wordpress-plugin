@@ -1111,11 +1111,7 @@ if ( ! function_exists( 'eden_engine_reviewed_journal_head_metadata' ) ) {
             'datePublished'    => get_the_date( DATE_W3C, $post_id ),
             'dateModified'     => get_the_modified_date( DATE_W3C, $post_id ),
             'mainEntityOfPage' => $permalink,
-            'publisher'        => array(
-                '@type' => 'Organization',
-                'name'  => get_bloginfo( 'name' ),
-                'url'   => home_url( '/' ),
-            ),
+            'publisher'        => eden_engine_publisher_schema(),
         );
 
         $image_url = function_exists( 'eden_engine_post_image_url' )
@@ -1234,6 +1230,7 @@ if ( ! function_exists( 'eden_engine_journal_index_head_metadata' ) ) {
             'description' => (string) $metadata['description'],
             'url'         => (string) $metadata['url'],
             'image'       => (string) $metadata['image'],
+            'publisher'   => eden_engine_publisher_schema(),
             'isPartOf'    => array(
                 '@type' => 'WebSite',
                 'name'  => get_bloginfo( 'name' ),

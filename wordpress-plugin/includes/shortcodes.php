@@ -67,10 +67,22 @@ if ( ! function_exists( 'eden_engine_enqueue_assets' ) ) {
         $script_version = file_exists( $script_path ) ? EDEN_ENGINE_VERSION . '-' . (string) filemtime( $script_path ) : EDEN_ENGINE_VERSION;
 
         if ( file_exists( $style_path ) ) {
+            $dependencies = array();
+            $type_style   = 'assets/fonts/eden-type.css';
+            if ( file_exists( EDEN_ENGINE_PLUGIN_PATH . $type_style ) ) {
+                wp_enqueue_style(
+                    'eden-engine-type',
+                    EDEN_ENGINE_PLUGIN_URL . $type_style,
+                    array(),
+                    EDEN_ENGINE_VERSION . '-' . filemtime( EDEN_ENGINE_PLUGIN_PATH . $type_style )
+                );
+                $dependencies[] = 'eden-engine-type';
+            }
+
             wp_enqueue_style(
                 'eden-engine',
                 EDEN_ENGINE_PLUGIN_URL . 'assets/eden-engine.css',
-                array(),
+                $dependencies,
                 $style_version
             );
 
@@ -140,7 +152,7 @@ if ( ! function_exists( 'eden_engine_public_widget_content' ) ) {
     function eden_engine_public_widget_content( string $widget ): array {
         $content = array(
             'home'            => array(
-                'title'   => 'Tracing carbon from CO₂ to protein.',
+                'title'   => 'From CO₂ to protein.',
                 'summary' => 'Explore how Eden Engine studies protein from CO₂. Run a carbon-origin simulation, compare ingredient costs and see which evidence is still missing.',
                 'cta'     => 'Read the investor brief',
                 'url'     => home_url( '/investors/' ),
@@ -1556,7 +1568,7 @@ add_filter( 'rank_math/opengraph/twitter/twitter_description', 'eden_engine_filt
 if ( ! function_exists( 'eden_engine_public_page_social_image' ) ) {
     function eden_engine_public_page_social_image(): string {
         $images = array(
-            'home'            => 'brand/eden-carbon.webp',
+            'home'            => 'pages/home/protein-fold.webp',
             'protein'         => 'pages/technology/bench-platform-hero-v2.webp',
             'technology'      => 'pages/technology/bench-platform-hero-v2.webp',
             'evidence'        => 'pages/evidence/measurement-bench-v2.webp',
@@ -1590,6 +1602,40 @@ add_filter( 'wpseo_twitter_image', 'eden_engine_filter_public_page_social_image'
 add_filter( 'rank_math/opengraph/facebook/og_image', 'eden_engine_filter_public_page_social_image', 30 );
 add_filter( 'rank_math/opengraph/twitter/twitter_image', 'eden_engine_filter_public_page_social_image', 30 );
 
+if ( ! function_exists( 'eden_engine_logo_url' ) ) {
+    function eden_engine_logo_url(): string {
+        return EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/brand/legacy-tree-logo.png';
+    }
+}
+
+if ( ! function_exists( 'eden_engine_publisher_schema' ) ) {
+    function eden_engine_publisher_schema(): array {
+        return array(
+            '@type' => 'Organization',
+            'name'  => get_bloginfo( 'name' ),
+            'url'   => home_url( '/' ),
+            'logo'  => eden_engine_logo_url(),
+        );
+    }
+}
+
+if ( ! function_exists( 'eden_engine_public_site_icon' ) ) {
+    function eden_engine_public_site_icon(): void {
+        if ( is_admin() || ( ! eden_engine_is_public_app_page() && ! eden_engine_should_style_blog() ) ) {
+            return;
+        }
+
+        // Replace the default icon tags only on Eden templates. Leave the WordPress setting intact.
+        remove_action( 'wp_head', 'wp_site_icon', 99 );
+        $logo = esc_url( eden_engine_logo_url() );
+        echo '<link rel="icon" type="image/png" sizes="1024x1024" href="' . $logo . '" />' . "\n";
+        echo '<link rel="apple-touch-icon" href="' . $logo . '" />' . "\n";
+        echo '<meta name="msapplication-TileImage" content="' . $logo . '" />' . "\n";
+    }
+}
+
+add_action( 'wp_head', 'eden_engine_public_site_icon', 4 );
+
 if ( ! function_exists( 'eden_engine_public_page_head_metadata' ) ) {
     function eden_engine_public_page_head_metadata(): void {
         if ( ! eden_engine_is_public_app_page() || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) ) {
@@ -1612,6 +1658,7 @@ if ( ! function_exists( 'eden_engine_public_page_head_metadata' ) ) {
             'name'        => $title,
             'description' => $description,
             'url'         => $url,
+            'publisher'   => eden_engine_publisher_schema(),
             'isPartOf'    => array(
                 '@type' => 'WebSite',
                 'name'  => get_bloginfo( 'name' ),
@@ -1647,7 +1694,7 @@ add_action( 'wp_head', 'eden_engine_public_page_head_metadata', 5 );
 if ( ! function_exists( 'eden_engine_brand_html' ) ) {
     function eden_engine_brand_html(): string {
         return '<a class="ee-wordmark" href="' . esc_url( home_url( '/' ) ) . '" aria-label="Eden Engine home">' .
-            '<img src="' . esc_url( EDEN_ENGINE_PLUGIN_URL . 'assets/images/eden-engine/brand/eden-mark.svg' ) . '" width="36" height="36" alt="" />Eden Engine</a>';
+            '<img src="' . esc_url( eden_engine_logo_url() ) . '" width="64" height="64" alt="" />Eden Engine</a>';
     }
 }
 
