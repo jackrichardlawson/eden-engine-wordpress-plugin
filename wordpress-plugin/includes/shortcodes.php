@@ -1679,7 +1679,8 @@ if ( ! function_exists( 'eden_engine_nav_html' ) ) {
         $html .= '<a href="' . esc_url( home_url( '/technical-brief/' ) ) . '">Technical brief</a></div></details>';
         $html .= '<a href="' . esc_url( home_url( '/?section=research-lab' ) ) . '">Research lab</a>';
         $html .= eden_engine_route_links_html( 'primary' );
-        $html .= '<a class="ee-pill" href="' . esc_url( home_url( '/partner/' ) ) . '">Partner with us <span aria-hidden="true">↗</span></a>';
+        $html .= '<a class="ee-pill" href="' . esc_url( home_url( '/partner/' ) ) . '">Partner with us ';
+        $html .= '<svg class="ee-arrow" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M3 13 13 3M3.5 3H13v9.5" stroke="currentColor" stroke-width="1.5"/></svg></a>';
         $html .= '</nav></div></header>';
 
         return $html;
