@@ -2,7 +2,7 @@
 
 Custom Eden Engine page layouts, sustainable-protein program sections, evidence controls, partner intake, and native Journal templates for WordPress.
 
-Current version: 0.11.0
+Current version: 0.12.0
 
 The homepage research lab at `/?section=research-lab` runs a local carbon-origin analysis, buyer scenarios, a grid replay and a synthetic blind comparison. The native Journal mirrors the dated computational notes. The Independent data review inquiry collects a proposed collaboration only. It accepts no research files. External record comparison stays in Eden Control.
 
@@ -158,7 +158,20 @@ eden-engine-wordpress-plugin/
 
 The root `eden-engine.php` file uses `plugin_dir_path( __FILE__ )` and `plugin_dir_url( __FILE__ )` so all plugin paths resolve from the WordPress plugin root.
 
+## Publishing public guides
+
+`/library/` and its children use WordPress pages with the dedicated `[eden_library]` template marker. The first publisher dashboard visit after a version bump provisions new entries. WordPress retains control of visibility. The plugin skips conflicting slugs, does not restore deleted pages and never promotes drafts. Keep existing slugs stable. Check the live library and Journal before adding a distinct, source-checked question in `wordpress-plugin/includes/guides.php`. Put the publication and last substantive revision dates on each guide. Each row needs matching CSV headings and example values, sources, plain educational language, a specific follow-up and a relevant related guide. No private evidence, product endorsements or unsupported outcomes.
+
+Test with `php qa/wordpress/public-search.php` from the parent Eden Engine project and run PHP lint on all plugin PHP files. For changes to the WordPress frontend bundle also run `npm.cmd --prefix apps/web run quality` and `npm.cmd --prefix apps/web run build:wp` in the parent project. Update the plugin header and constant together. Deploy via the existing Eden Git integration and visit the dashboard. Check the live guide and hub signed out, including the search controls, citations, CSV, canonical, structured data, related links, mobile layout and inclusion in `/wp-sitemap.xml`.
+
+The homepage verification tags and the IndexNow key file are public proofs scoped to the canonical site. WP-Cron batches new and materially changed public URLs. Check the last response under Plugins. HTTP 202 means key validation is pending. Neither 200 nor 202 proves indexing. Do not resubmit the entire sitemap on every release. For a material change to an existing plugin-rendered page outside the library, explicitly queue that page with `eden_indexnow_queue( $page, $stable_public_content )` during the release sync. Avoid versions, timestamps and other cosmetic churn in fingerprints.
+
 ## Changelog
+
+### Version 0.12.0
+
+- Launch the searchable knowledge library with four educational guides and free worksheets.
+- Add public ownership verification, selective IndexNow updates and sitemap exclusions for redirects, tag mirrors, author archives and password-protected records.
 
 ### Version 0.11.0
 

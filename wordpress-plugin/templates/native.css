@@ -37,7 +37,15 @@
   padding: clamp(36px, 5vw, 72px) var(--site-pad);
 }
 
-.eden-site.eden-journal-shell .eden-journal-hero__copy > p:last-child {
+.eden-site.eden-journal-shell .eden-library-intro {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #ccf38e;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.eden-site.eden-journal-shell .eden-journal-hero__copy > p:not(.eden-journal-eyebrow) {
   max-width: 56ch;
   font-size: 1.125rem;
 }

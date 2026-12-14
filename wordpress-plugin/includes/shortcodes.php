@@ -1621,7 +1621,7 @@ if ( ! function_exists( 'eden_engine_publisher_schema' ) ) {
 
 if ( ! function_exists( 'eden_engine_public_site_icon' ) ) {
     function eden_engine_public_site_icon(): void {
-        if ( is_admin() || ( ! eden_engine_is_public_app_page() && ! eden_engine_should_style_blog() ) ) {
+        if ( is_admin() || ( ! eden_engine_is_public_app_page() && ! eden_engine_should_style_blog() && ! eden_library_current() ) ) {
             return;
         }
 
@@ -1701,7 +1701,7 @@ if ( ! function_exists( 'eden_engine_brand_html' ) ) {
 if ( ! function_exists( 'eden_engine_route_links_html' ) ) {
     function eden_engine_route_links_html( string $group ): string {
         $routes = 'science' === $group
-            ? array( 'protein' => 'Protein', 'technology' => 'Technology', 'evidence' => 'Evidence', 'roadmap' => 'Roadmap', 'applications' => 'Applications' )
+            ? array( 'protein' => 'Protein', 'technology' => 'Technology', 'evidence' => 'Evidence', 'roadmap' => 'Roadmap', 'applications' => 'Applications', 'library' => 'Knowledge library' )
             : array( 'journal' => 'Journal', 'company' => 'Company', 'investors' => 'Investors' );
         $html   = '';
 

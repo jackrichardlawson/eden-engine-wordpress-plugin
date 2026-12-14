@@ -52,6 +52,9 @@ if ( function_exists( 'wp_body_open' ) ) {
             <p class="eden-journal-eyebrow">Eden Engine · Field notes</p>
             <h1 id="eden-journal-title"><?php echo esc_html( $journal_title ); ?></h1>
             <p><?php echo esc_html( $journal_intro ); ?></p>
+            <?php if ( ! $is_search && ! $is_archive && ! is_paged() ) : ?>
+                <a class="eden-library-intro" href="<?php echo esc_url( home_url( '/library/' ) ); ?>">Knowledge library · Guides and free worksheets →</a>
+            <?php endif; ?>
         </div>
     </section>
 
