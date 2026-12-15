@@ -4,6 +4,7 @@ $kind = eden_founder_kind();
 $person = eden_founder_person();
 $profile = 'profile' === $kind;
 $letter = 'letter' === $kind;
+$audio = $letter ? eden_founder_audio_url( get_queried_object() ) : '';
 $journal = home_url( '/founders-journal/' );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -34,6 +35,17 @@ $journal = home_url( '/founders-journal/' );
                     <img src="<?php echo esc_url( $person['image'] ); ?>" width="54" height="54" alt="">Jack Lawson
                 </a>
                 <?php if ( $letter ) : ?><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time><?php endif; ?>
+                <?php if ( $audio ) : ?>
+                    <div class="ef-listen">
+                        <strong id="ef-listen-title">Listen to this article</strong>
+                        <audio controls preload="metadata" aria-labelledby="ef-listen-title" aria-describedby="ef-voice">
+                            <source src="<?php echo esc_url( $audio ); ?>" type="audio/mpeg">
+                        </audio>
+                        <div><span id="ef-voice">AI narration using Jack Lawson’s voice</span>
+                            <a download href="<?php echo esc_url( $audio ); ?>">Download MP3</a>
+                        </div>
+                    </div>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
         <?php if ( $profile ) : ?>

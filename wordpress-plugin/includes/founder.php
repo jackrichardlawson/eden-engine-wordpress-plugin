@@ -113,6 +113,14 @@ function eden_founder_kind(): string {
     return in_array( $kind, array( 'profile', 'series', 'letter' ), true ) ? $kind : '';
 }
 
+function eden_founder_audio_url( $post ): string {
+    $file = 'audio/food-from-co2.mp3';
+    if ( 'why-im-still-working-on-making-food-from-co2' !== $post->post_name || ! is_file( EDEN_ENGINE_PLUGIN_PATH . $file ) ) {
+        return '';
+    }
+    return EDEN_ENGINE_PLUGIN_URL . $file;
+}
+
 function eden_founder_person(): array {
     return array(
         '@type' => 'Person', '@id' => home_url( '/jack-lawson/#person' ), 'name' => 'Jack Lawson',
@@ -153,6 +161,14 @@ function eden_founder_head(): void {
     }
     if ( 'letter' === $kind ) {
         $schema['headline'] = $post->post_title;
+        $audio = eden_founder_audio_url( $post );
+        if ( $audio ) {
+            $schema['audio'] = array(
+                '@type' => 'AudioObject', 'name' => $post->post_title,
+                'contentUrl' => $audio, 'encodingFormat' => 'audio/mpeg',
+                'description' => 'AI narration using Jack Lawson’s voice.',
+            );
+        }
         $schema['datePublished'] = get_the_date( DATE_W3C, $post );
         $schema['dateModified'] = get_the_modified_date( DATE_W3C, $post );
         $schema['isPartOf'] = array( '@type' => 'Blog', 'url' => home_url( '/founders-journal/' ), 'name' => 'Founder’s Journal' );

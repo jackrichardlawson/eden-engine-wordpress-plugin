@@ -1,6 +1,10 @@
 .eden-site main.ef {background:#f6f6ee;color:#12362a;font:400 clamp(1.07rem,1.4vw,1.24rem)/1.72 var(--sans,Arial,sans-serif)}
 .ef .ef-hero {background:radial-gradient(ellipse at right,#123c2d,#04120f 70%);color:#faf9f2;padding-block:clamp(36px,5vw,80px)}
 .ef .ef-grid {display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%}
+.ef .ef-grid > div {min-width:0}
+.ef .ef-listen {max-width:32rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid #d0f38f42}
+.ef .ef-listen audio {display:block;width:100%;min-width:0;margin:.55rem 0;color-scheme:dark;accent-color:#d0f38f}
+.ef .ef-listen > div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;color:#dae5de;font-size:.85rem;line-height:1.5}
 .ef .ef-hero a {color:#d0f38f;text-underline-offset:.25em}
 .ef .ef-hero p {color:#dae5de;margin:0 0 1.4em;max-width:50ch}
 .eden-site.eden-journal-shell .ef .ef-hero h1 {color:inherit;font-size:clamp(2.7rem,5.65vw,6rem);line-height:1.02;margin:.4em 0}
