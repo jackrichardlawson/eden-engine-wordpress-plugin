@@ -114,8 +114,14 @@ function eden_founder_kind(): string {
 }
 
 function eden_founder_audio_url( $post ): string {
-    $file = 'audio/food-from-co2.mp3';
-    if ( 'why-im-still-working-on-making-food-from-co2' !== $post->post_name || ! is_file( EDEN_ENGINE_PLUGIN_PATH . $file ) ) {
+    $slug = $post->post_name;
+    if ( ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug ) ) {
+        return '';
+    }
+    // Preserve the opening letter's published MP3 URL.
+    $file = 'why-im-still-working-on-making-food-from-co2' === $slug
+        ? 'audio/food-from-co2.mp3' : 'audio/journal-' . $slug . '.mp3';
+    if ( ! is_file( EDEN_ENGINE_PLUGIN_PATH . $file ) || ! filesize( EDEN_ENGINE_PLUGIN_PATH . $file ) ) {
         return '';
     }
     return EDEN_ENGINE_PLUGIN_URL . $file;
