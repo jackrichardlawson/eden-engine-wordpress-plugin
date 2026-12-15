@@ -1,0 +1,23 @@
+.eden-site main.ef {background:#f6f6ee;color:#12362a;font:400 clamp(1.07rem,1.4vw,1.24rem)/1.72 var(--sans,Arial,sans-serif)}
+.ef .ef-hero {background:radial-gradient(ellipse at right,#123c2d,#04120f 70%);color:#faf9f2;padding-block:clamp(36px,5vw,80px)}
+.ef .ef-grid {display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%}
+.ef .ef-hero a {color:#d0f38f;text-underline-offset:.25em}
+.ef .ef-hero p {color:#dae5de;margin:0 0 1.4em;max-width:50ch}
+.eden-site.eden-journal-shell .ef .ef-hero h1 {color:inherit;font-size:clamp(2.7rem,5.65vw,6rem);line-height:1.02;margin:.4em 0}
+.ef time,.ef .ef-label,.ef figcaption {font:500 .78rem/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+.ef .ef-author {display:inline-flex;gap:14px;align-items:center;vertical-align:middle;margin-right:26px}
+.ef .ef-author img {height:54px;width:54px;object-fit:cover;object-position:50% 25%;border-radius:50%}
+.ef .ef-portrait {max-width:min(100%,355px);height:auto;border-radius:10px;justify-self:center}
+.ef figure {margin:0;position:relative}
+.ef figure img {width:100%;aspect-ratio:1.22;object-fit:cover;object-position:95% center;border-radius:10px;display:block}
+.ef figcaption {position:absolute;bottom:12px;left:12px;background:#061511dd;color:#d9edda;padding:4px 8px;font-size:.68rem}
+.ef .ef-copy {max-width:710px;width:88%;margin:auto;padding-block:clamp(40px,6vw,90px)}
+.ef .ef-copy :is(p,li) {color:inherit;margin:0 0 1.15em}
+.ef .ef-copy ul {padding-left:1.2em;margin:0}
+.ef .ef-copy a {color:#16553e;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.eden-site.eden-journal-shell .ef .ef-copy :is(h2,h3) {font-size:clamp(2.2rem,4vw,3.3rem);margin:1.25em 0 .5em;color:#092c22}
+.eden-site.eden-journal-shell .ef .ef-entry h3 {margin:.35em 0;font-size:clamp(1.8rem,3vw,2.7rem)}
+.ef .ef-entry {border-top:1px solid #b2c8bd;padding-top:1.4em}
+.ef .ef-entry a {text-decoration:none}
+.ef a:hover {text-decoration:underline}
+@media(max-width:760px){.ef .ef-grid {grid-template-columns:1fr;gap:28px}.ef .ef-hero time {display:block;margin-top:12px}.ef figure img {aspect-ratio:1.9}.ef .ef-portrait {width:80%}}

@@ -708,6 +708,7 @@ if ( ! function_exists( 'eden_engine_post_image_url' ) ) {
         }
 
         $proof_images = array(
+            'why-im-still-working-on-making-food-from-co2' => 'pages/home/protein-fold.webp',
             'what-exp-bal-gas-must-measure-before-it-counts-as-eden-evidence' => 'pages/evidence/measurement-bench-v2.webp',
             'why-synthetic-data-can-test-edens-pipeline-but-cannot-become-measured-eden-evidence' => 'brand/eden-carbon.webp',
             'how-edens-current-evidence-gated-decision-protocol-works' => 'pages/roadmap/evidence-gates-v2.webp',
@@ -741,6 +742,9 @@ if ( ! function_exists( 'eden_engine_post_image_alt' ) ) {
 if ( ! function_exists( 'eden_engine_post_kicker' ) ) {
     function eden_engine_post_kicker( ?int $post_id = null ): string {
         $post_id    = $post_id ?: get_the_ID();
+        if ( 'letter' === get_post_meta( $post_id, '_eden_founder_kind', true ) ) {
+            return 'Founder’s Journal · Jack Lawson';
+        }
         $categories = get_the_category( $post_id );
 
         if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) {
@@ -1621,7 +1625,7 @@ if ( ! function_exists( 'eden_engine_publisher_schema' ) ) {
 
 if ( ! function_exists( 'eden_engine_public_site_icon' ) ) {
     function eden_engine_public_site_icon(): void {
-        if ( is_admin() || ( ! eden_engine_is_public_app_page() && ! eden_engine_should_style_blog() && ! eden_library_current() ) ) {
+        if ( is_admin() || ( ! eden_engine_is_public_app_page() && ! eden_engine_should_style_blog() && ! eden_library_current() && ! eden_founder_kind() ) ) {
             return;
         }
 
@@ -1742,6 +1746,7 @@ if ( ! function_exists( 'eden_engine_footer_html' ) ) {
         $html   .= '<p>Research stage. Independent validation and food safety review are pending.</p></div>';
         $html   .= '<div><h2>Science</h2>' . eden_engine_route_links_html( 'science' ) . '</div>';
         $html   .= '<div><h2>Explore</h2>' . eden_engine_route_links_html( 'primary' );
+        $html   .= '<a href="' . esc_url( home_url( '/founders-journal/' ) ) . '">Founder’s Journal</a><a href="' . esc_url( home_url( '/jack-lawson/' ) ) . '">Jack Lawson</a>';
         $html   .= '<a href="' . esc_url( home_url( '/?section=research-lab' ) ) . '">Interactive research</a>';
         $html   .= '<a href="' . esc_url( home_url( '/technical-brief/' ) ) . '">Technical brief</a></div>';
         $html   .= '<div><h2>Contact</h2><a href="' . esc_url( home_url( '/partner/' ) ) . '">Partner with us</a>';

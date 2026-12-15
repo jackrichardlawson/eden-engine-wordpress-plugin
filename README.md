@@ -2,7 +2,7 @@
 
 Custom Eden Engine page layouts, sustainable-protein program sections, evidence controls, partner intake, and native Journal templates for WordPress.
 
-Current version: 0.12.1
+Current version: 0.13.0
 
 The homepage research lab at `/?section=research-lab` runs a local carbon-origin analysis, buyer scenarios, a grid replay and a synthetic blind comparison. The native Journal mirrors the dated computational notes. The Independent data review inquiry collects a proposed collaboration only. It accepts no research files. External record comparison stays in Eden Control.
 
@@ -167,6 +167,10 @@ Test with `php qa/wordpress/public-search.php` from the parent Eden Engine proje
 The homepage verification tags and the IndexNow key file are public proofs scoped to the canonical site. WP-Cron batches new and materially changed public URLs. Check the last response under Plugins. HTTP 202 means key validation is pending. Neither 200 nor 202 proves indexing. Do not resubmit the entire sitemap on every release. For a material change to an existing plugin-rendered page outside the library, explicitly queue that page with `eden_indexnow_queue( $page, $stable_public_content )` during the release sync. Avoid versions, timestamps and other cosmetic churn in fingerprints.
 
 ## Changelog
+
+### Version 0.13.0
+
+- On the first administrator visit to Plugins, create Jack Lawson’s profile, Founder’s Journal and approved opening post once. Never overwrite existing content. Only explicitly approved published posts marked with `_eden_founder_kind` set to `letter` appear in the series. Keep future drafts private outside the plugin.
 
 ### Version 0.12.1
 
