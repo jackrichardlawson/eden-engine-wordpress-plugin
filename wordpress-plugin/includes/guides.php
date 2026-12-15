@@ -3,6 +3,32 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
+    'protein-from-air-direct-air-capture' => array(
+        'title' => 'Does “protein from air” always mean direct air capture?',
+        'topic' => 'Carbon sources',
+        'summary' => 'No. A producer can use CO₂ as a carbon source without collecting it directly from outdoor air. To check the claim, trace the gas back to its collection point.',
+        'published' => '2026-12-15',
+        'modified' => '2026-12-15',
+        'terms' => 'food made from air carbon dioxide CO2 DAC biogenic point source fermentation sourcing traceability',
+        'sections' => array(
+            'Where did the CO₂ enter the supply chain?' => 'Direct air capture (DAC) separates carbon dioxide from the surrounding air. Point-source capture collects it from a particular stream, such as the gas released during ethanol production. Either way, a delivery record might simply say “carbon dioxide.” That tells you what arrived. Look for a separate statement identifying the capture facility and its input stream.',
+            'What a delivery ledger can establish' => 'Imagine a buyer records 10 tonnes of CO₂ in one month. Documentation identifies 3 tonnes from DAC and 5 from a fermentation exhaust stream. The remaining 2 have no source record. The documented DAC share is 30%. Even if both unknown tonnes came from DAC, the share would reach only 50%. This range describes incoming gas by mass. It cannot establish how much of that carbon ended up in protein.',
+            'Why biogenic carbon can be confusing' => 'A crop absorbs atmospheric carbon as it grows. When a producer ferments the crop and collects CO₂ from the exhaust stream, the carbon has a biological origin and the collection method is point-source capture. Both descriptions are true. In a source ledger, give origin and capture method separate columns.',
+            'How to read a real company document' => 'Solar Foods describes how its microorganism uses carbon dioxide on its science page. Page 38 of its March 2025 investment plan lists biogenic CO₂ in projections for future factories. That table describes a planning assumption. It cannot tell us the capture method for a particular shipment or the carbon source of a specific batch of Solein.',
+            'What remains open' => 'A source record alone cannot establish climate benefits, durable storage or food safety. A comparison also needs the energy used for capture, conditioning and delivery, potential contaminants, contract costs and the alternative use of the stream. Eden has no independently validated ingredient batch to report.',
+        ),
+        'example' => '10 tonnes delivered = 3 documented DAC + 5 documented point source + 2 unknown. Keep all 10 in the denominator.',
+        'next' => 'Match one delivery ticket to a dated supplier declaration for the same facility and period. If it names only the gas purity or carbon origin, leave the capture method unknown.',
+        'sources' => array(
+            'NETL · Direct air capture and point sources, page 2' => 'https://netl.doe.gov/projects/files/NETLDirectAirCaptureDACCenter_092722.pdf#page=2',
+            'Solar Foods · How Solein uses carbon dioxide' => 'https://solarfoods.com/science/',
+            'Solar Foods · Industrial-scale production investment plan, March 2025, page 38' => 'https://investors.solarfoods.com/files/documents/Investments%20Plan%20and%20Impact%20for%20Industrial%20Scale%20Solein%C3%82%C2%AE%20Production_March%202025-compressed.pdf#page=38',
+        ),
+        'fields' => array( 'Period', 'Facility or delivery', 'Carbon origin', 'Capture method', 'CO2 delivered (tonnes)', 'Supporting record', 'Missing evidence' ),
+        'sample' => array( 'Illustrative month', 'Delivery A', 'Atmospheric', 'Direct air capture', '3', 'Hypothetical supplier declaration', 'Product carbon attribution unknown' ),
+        'related' => 'delivered-co2-cost',
+        'link' => array( 'evidence', 'Check what Eden has demonstrated' ),
+    ),
     'dry-basis-protein' => array(
         'title' => 'What does 70% protein on a dry basis mean?',
         'topic' => 'Composition',
